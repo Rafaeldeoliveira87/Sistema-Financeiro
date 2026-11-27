@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Painel · Nossa Conquista{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Painel financeiro</h1>
+<p class="text-secondary">Resumo de movimentações pagas neste mês até hoje.</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-secondary">Receitas</div><div class="fs-3 text-success">R$ {{ income|floatformat:2 }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-secondary">Despesas</div><div class="fs-3 text-danger">R$ {{ expenses|floatformat:2 }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-secondary">Saldo do período</div><div class="fs-3">R$ {{ balance|floatformat:2 }}</div></div></div></div>
+</div>
+<div class="alert alert-info">Estrutura inicial pronta. Próxima etapa: telas de cadastro, convite do segundo usuário e regras de acesso por família.</div>
+<h2 class="h5">Grupos vinculados à sua conta</h2>
+<ul>{% for membership in families %}<li>{{ membership.family.name }} — {{ membership.get_role_display }}</li>{% empty %}<li>Nenhuma família vinculada ainda. Crie uma pelo painel administrativo.</li>{% endfor %}</ul>
+<a class="btn btn-outline-primary" href="/admin/">Abrir administração</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Entrar · Nossa Conquista{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-5">
+<div class="card shadow-sm"><div class="card-body p-4">
+<h1 class="h4 mb-3">Entrar no Nossa Conquista</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+<div class="mb-3"><label class="form-label">Usuário</label><input class="form-control" name="username" required></div>
+<div class="mb-3"><label class="form-label">Senha</label><input class="form-control" type="password" name="password" required></div>
+<button class="btn btn-primary w-100">Entrar</button>
+</form></div></div></div></div>
+{% endblock %}
